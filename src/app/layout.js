@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LightPillar } from "@/components/LightPillar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,6 +23,22 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+              <div className="fixed inset-0 -z-10" style={{ width: '100%'}}>
+        <LightPillar
+          topColor="#5227FF"
+          bottomColor="#FF9FFC"
+          intensity={1.0}
+          rotationSpeed={0.3}
+          glowAmount={0.004}
+          pillarWidth={3.0}
+          pillarHeight={0.4}
+          noiseIntensity={0.5}
+          pillarRotation={30}
+          interactive={false}
+          mixBlendMode="normal"
+        />
+
+      </div>
         {children}
       </body>
     </html>
